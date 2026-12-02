@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { citySchema, type CityFormValues } from "@/lib/city-schema"
@@ -191,19 +192,16 @@ export function CityForm({
         control={control}
         render={({ field, fieldState }) => (
           <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor="capital">Is the capital city?</FieldLabel>
-            <input
+            <Checkbox
               id="capital"
-              type="checkbox"
-              className="size-4 accent-primary"
               name={field.name}
-              ref={field.ref}
               onBlur={field.onBlur}
               checked={field.value}
-              onChange={(event) => field.onChange(event.target.checked)}
+              onCheckedChange={field.onChange}
               aria-invalid={fieldState.invalid}
               aria-describedby={fieldState.error ? "capital-error" : undefined}
             />
+            <FieldLabel htmlFor="capital">Is the capital city?</FieldLabel>
             <FieldError
               id="capital-error"
               errors={fieldState.error ? [fieldState.error] : undefined}
